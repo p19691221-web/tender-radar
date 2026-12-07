@@ -58,51 +58,56 @@ details.set textarea{width:100%;min-height:60px;font:inherit;color:var(--ink);ba
 details.set label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
 .foot{font-size:12px;color:var(--muted);margin-top:24px;line-height:1.6}
 .foot a{color:var(--muted)}
+.hdr-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>標案雷達</h1>
-    <button class="ghost" id="install">加到手機桌面</button>
+    <h1 data-i18n="title">標案雷達</h1>
+    <span class="hdr-acts"><button class="ghost" id="lang" lang="en">English</button><button class="ghost" id="install" data-i18n="install">加到手機桌面</button></span>
   </header>
   <p class="hint" id="install-hint" hidden></p>
-  <p class="hint">用關鍵字追蹤政府電子採購網最近的招標與決標公告。研究用途。</p>
+  <p class="hint" data-i18n="sub">用關鍵字追蹤政府電子採購網最近的招標與決標公告。研究用途。</p>
+  <p class="hint en-only" data-i18n="en_note" hidden></p>
 
   <div class="bar">
-    <select id="days" aria-label="期間">
-      <option value="3">最近 3 天</option>
-      <option value="7" selected>最近 7 天</option>
-      <option value="14">最近 14 天</option>
+    <select id="days" aria-label="期間" data-i18n-aria="aria_days">
+      <option value="3" data-i18n="d3">最近 3 天</option>
+      <option value="7" selected data-i18n="d7">最近 7 天</option>
+      <option value="14" data-i18n="d14">最近 14 天</option>
     </select>
-    <input id="filter" placeholder="在結果中篩選，例如：高雄、環保局" aria-label="篩選">
-    <button class="btn" id="go">更新</button>
+    <input id="filter" placeholder="在結果中篩選，例如：高雄、環保局" aria-label="篩選" data-i18n-ph="filter_ph" data-i18n-aria="aria_filter">
+    <button class="btn" id="go" data-i18n="go">更新</button>
   </div>
 
   <div class="chips" id="groups"></div>
   <div class="chips" id="types"></div>
 
-  <div class="status" id="status">按「更新」開始搜尋。</div>
+  <div class="status" id="status" data-i18n="start">按「更新」開始搜尋。</div>
   <ul class="list" id="list"></ul>
 
   <details class="set">
-    <summary>關鍵字設定</summary>
-    <label for="kw-a">A 組（預設：PHAGE）</label>
-    <input id="name-a" class="ghost" style="width:100%;margin-top:4px" aria-label="A 組名稱">
-    <textarea id="kw-a" placeholder="一行一個關鍵字"></textarea>
-    <label for="kw-b">B 組（預設：waste-check）</label>
-    <input id="name-b" class="ghost" style="width:100%;margin-top:4px" aria-label="B 組名稱">
-    <textarea id="kw-b" placeholder="一行一個關鍵字"></textarea>
-    <label for="kw-c">C 組（預設：後量子密碼／PQC）</label>
-    <input id="name-c" class="ghost" style="width:100%;margin-top:4px" aria-label="C 組名稱">
-    <textarea id="kw-c" placeholder="一行一個關鍵字"></textarea>
-    <div class="acts"><button id="save">儲存</button><button id="reset">恢復預設</button></div>
-    <p class="hint">關鍵字比對的是標案名稱。設定只存在這台裝置的瀏覽器裡。</p>
+    <summary data-i18n="set">關鍵字設定</summary>
+    <label for="kw-a" data-i18n="la">A 組（預設：PHAGE）</label>
+    <input id="name-a" class="ghost" style="width:100%;margin-top:4px" aria-label="A 組名稱" data-i18n-aria="aria_na">
+    <textarea id="kw-a" placeholder="一行一個關鍵字" data-i18n-ph="kw_ph"></textarea>
+    <label for="kw-b" data-i18n="lb">B 組（預設：waste-check）</label>
+    <input id="name-b" class="ghost" style="width:100%;margin-top:4px" aria-label="B 組名稱" data-i18n-aria="aria_nb">
+    <textarea id="kw-b" placeholder="一行一個關鍵字" data-i18n-ph="kw_ph"></textarea>
+    <label for="kw-c" data-i18n="lc">C 組（預設：後量子密碼／PQC）</label>
+    <input id="name-c" class="ghost" style="width:100%;margin-top:4px" aria-label="C 組名稱" data-i18n-aria="aria_nc">
+    <textarea id="kw-c" placeholder="一行一個關鍵字" data-i18n-ph="kw_ph"></textarea>
+    <div class="acts"><button id="save" data-i18n="save">儲存</button><button id="reset" data-i18n="reset">恢復預設</button></div>
+    <p class="hint" data-i18n="set_hint">關鍵字比對的是標案名稱。設定只存在這台裝置的瀏覽器裡。</p>
   </details>
 
-  <p class="foot">
+  <p class="foot" id="foot-zh">
     資料來源：<a href="https://pcc-api.openfun.app/" target="_blank" rel="noopener">pcc-api.openfun.app</a>（g0v 社群，資料收集自<a href="https://web.pcc.gov.tw/" target="_blank" rel="noopener">政府電子採購網</a>）。本工具僅供研究使用，引用時請註明出處；商業用途請改用政府採購網的開放資料集。資料可能有延遲或缺漏，投標前請以採購網公告為準。
+  </p>
+  <p class="foot" id="foot-en" hidden lang="en">
+    Data: <a href="https://pcc-api.openfun.app/" target="_blank" rel="noopener">pcc-api.openfun.app</a> (g0v community, collected from Taiwan's <a href="https://web.pcc.gov.tw/" target="_blank" rel="noopener">Government e-Procurement System</a>). For research only; please credit the source. For commercial use, use the procurement open datasets instead. Data may be delayed or incomplete; check the official notice before bidding.
   </p>
 </div>
 
@@ -122,6 +127,43 @@ const DEF = {
 const MAX_PAGES = 3;               // 每個關鍵字最多翻幾頁
 const $ = id => document.getElementById(id);
 let cfg, results = [], groupOn = {A:true,B:true,C:true}, typeOn = {};
+
+/* ===== 語言 zh / en ===== */
+const LKEY = "tender-radar:lang";
+let LANG = (() => { try{ const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "zh") return q; }catch(e){}
+  try{ const v = localStorage.getItem(LKEY); if (v === "en" || v === "zh") return v; }catch(e){}
+  return /^zh/i.test(navigator.language || "") ? "zh" : "en"; })();
+const T = (zh, en) => LANG === "en" ? en : zh;
+const EN = {
+  title:"Tender Radar", install:"Add to home screen",
+  sub:"Track recent tender and award notices on Taiwan's Government e-Procurement System by keyword. For research.",
+  en_note:"Notices are in Traditional Chinese, so keywords must be in Chinese too. Tender titles and agency names are shown as published.",
+  aria_days:"Period", d3:"Last 3 days", d7:"Last 7 days", d14:"Last 14 days",
+  filter_ph:"Filter results, e.g. 高雄 (Kaohsiung)", aria_filter:"Filter", go:"Update", start:"Tap Update to search.",
+  set:"Keyword settings", la:"Group A (default: PHAGE)", lb:"Group B (default: waste-check)", lc:"Group C (default: post-quantum / PQC)",
+  aria_na:"Group A name", aria_nb:"Group B name", aria_nc:"Group C name", kw_ph:"One keyword per line (in Chinese)",
+  save:"Save", reset:"Reset to defaults", set_hint:"Keywords are matched against tender titles. Settings stay in this browser."
+};
+const KIND_EN = {"招標":"Tender","決標":"Award","無法決標":"No award","更正":"Correction","其他":"Other"};
+const kindName = k => LANG === "en" ? (KIND_EN[k] || k) : k;
+const FIELD_EN = {"機關名稱":"Agency","預算金額":"Budget","採購金額級距":"Value range","招標方式":"Tender method","決標方式":"Award method",
+  "截止投標":"Bid deadline","開標時間":"Bid opening","總決標金額":"Total award","決標金額":"Award amount","得標廠商":"Winning vendor",
+  "廠商名稱":"Vendor","決標日期":"Award date","履約期限":"Contract period"};
+const fieldName = k => { if (LANG !== "en") return k; for (const z in FIELD_EN) if (k.includes(z)) return FIELD_EN[z] + " (" + k + ")"; return k; };
+const groupName = g => (LANG === "en" && g === "C" && cfg.nameC === DEF.nameC) ? "Post-quantum / PQC" : cfg["name"+g];
+const ZH = {};
+function applyLang(){
+  document.documentElement.lang = LANG === "en" ? "en" : "zh-Hant";
+  document.title = T("標案雷達", "Tender Radar");
+  document.querySelectorAll("[data-i18n]").forEach(e => { const k = e.dataset.i18n; if (!(k in ZH)) ZH[k] = e.textContent; e.textContent = LANG === "en" && EN[k] ? EN[k] : ZH[k]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => { const k = "ph:" + e.dataset.i18nPh; if (!(k in ZH)) ZH[k] = e.placeholder; e.placeholder = LANG === "en" ? EN[e.dataset.i18nPh] : ZH[k]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => { const k = "ar:" + e.dataset.i18nAria; if (!(k in ZH)) ZH[k] = e.getAttribute("aria-label"); e.setAttribute("aria-label", LANG === "en" ? EN[e.dataset.i18nAria] : ZH[k]); });
+  document.querySelector(".en-only").hidden = LANG !== "en";
+  $("foot-zh").hidden = LANG === "en"; $("foot-en").hidden = LANG !== "en";
+  $("lang").textContent = LANG === "en" ? "中文" : "English";
+  $("lang").lang = LANG === "en" ? "zh-Hant" : "en";
+}
+
 
 function load(){
   try{ cfg = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); }catch(e){ cfg = Object.assign({}, DEF); }
@@ -166,7 +208,7 @@ async function search(){
   for (const group of ["A","B","C"]) cfg["kw"+group].forEach(k => jobs.push([group,k]));
   const seen = new Map(); let done = 0, failed = [], partial = [];
   $("go").disabled = true;
-  setStatus("搜尋中…");
+  setStatus(T("搜尋中…", "Searching…"));
   for (const [g,k] of jobs){
     let gotPage = 0;
     try{
@@ -191,32 +233,32 @@ async function search(){
       }
     }catch(e){ (gotPage ? partial : failed).push(k); }
     done++;
-    setStatus("搜尋中… " + done + " / " + jobs.length + " 個關鍵字");
+    setStatus(T("搜尋中… " + done + " / " + jobs.length + " 個關鍵字", "Searching… " + done + " / " + jobs.length + " keywords"));
   }
   results = [...seen.values()].sort((a,b) => b.date - a.date || a.unit.localeCompare(b.unit));
   $("go").disabled = false;
   buildTypeChips();
   render();
-  const msg = results.length + " 筆（最近 " + days + " 天，已排除財物變賣等）";
+  const msg = T(results.length + " 筆（最近 " + days + " 天，已排除財物變賣等）", results.length + (results.length === 1 ? " notice" : " notices") + " (last " + days + " days, asset sales excluded)");
   let note = msg;
-  if (failed.length) note += "。無法取得：" + failed.join("、") + "（可稍後再按更新）";
-  if (partial.length) note += "。只取得部分頁面：" + partial.join("、");
+  if (failed.length) note += T("。無法取得：" + failed.join("、") + "（可稍後再按更新）", ". Failed: " + failed.join(", ") + " (try Update again later)");
+  if (partial.length) note += T("。只取得部分頁面：" + partial.join("、"), ". Partial results: " + partial.join(", "));
   setStatus(note, failed.length === jobs.length);
 }
 
-function setStatus(t, err){ const s=$("status"); s.textContent=t; s.className = "status" + (err?" err":""); }
+function setStatus(t, err){ const s=$("status"); delete s.dataset.i18n; s.textContent=t; s.className = "status" + (err?" err":""); }
 
 function buildTypeChips(){
   const kinds = [...new Set(results.map(r=>r.kind))];
   kinds.forEach(k => { if (!(k in typeOn)) typeOn[k] = true; });
   $("types").innerHTML = kinds.map(k => {
     const n = results.filter(r=>r.kind===k).length;
-    return '<button class="chip" data-t="'+esc(k)+'" aria-pressed="'+typeOn[k]+'">'+esc(k)+' '+n+'</button>';
+    return '<button class="chip" data-t="'+esc(k)+'" aria-pressed="'+typeOn[k]+'">'+esc(kindName(k))+' '+n+'</button>';
   }).join("");
 }
 function buildGroupChips(){
   $("groups").innerHTML =
-    ["A","B","C"].map(g => '<button class="chip" data-g="'+g+'" aria-pressed="'+groupOn[g]+'">'+esc(cfg["name"+g])+'</button>').join("");
+    ["A","B","C"].map(g => '<button class="chip" data-g="'+g+'" aria-pressed="'+groupOn[g]+'">'+esc(groupName(g))+'</button>').join("");
 }
 
 function render(){
@@ -225,17 +267,17 @@ function render(){
     [...r.groups].some(g => groupOn[g]) && typeOn[r.kind] !== false &&
     (!f || (r.title + r.unit + r.type).includes(f)));
   $("list").innerHTML = shown.length ? shown.map(r => {
-    const gt = [...r.groups].map(g => '<span class="tag '+g.toLowerCase()+'">'+esc(cfg["name"+g])+'</span>').join("");
-    const kt = '<span class="tag '+(r.kind==="決標"?"t":r.kind==="招標"?"t":"x")+'">'+esc(r.kind)+'</span>';
+    const gt = [...r.groups].map(g => '<span class="tag '+g.toLowerCase()+'">'+esc(groupName(g))+'</span>').join("");
+    const kt = '<span class="tag '+(r.kind==="決標"?"t":r.kind==="招標"?"t":"x")+'">'+esc(kindName(r.kind))+'</span>';
     return '<li class="item" data-id="'+esc(r.id)+'">'+
       '<div class="row">'+gt+kt+'</div>'+
       '<h3>'+esc(r.title)+'</h3>'+
       '<div class="meta"><span>'+fmtDate(r.date)+'</span><span>'+esc(r.unit)+'</span><span>'+esc(r.type)+'</span></div>'+
-      '<div class="meta"><span>案號 '+esc(r.job)+'</span><span>符合：'+esc([...r.kws].join("、"))+'</span></div>'+
-      '<div class="acts"><button data-d="1">看預算與決標</button>'+
-      '<a href="https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic" target="_blank" rel="noopener">到採購網查詢</a></div>'+
+      '<div class="meta"><span>'+T('案號 ','Case no. ')+esc(r.job)+'</span><span>'+T('符合：','Matched: ')+esc([...r.kws].join(T('、',', ')))+'</span></div>'+
+      '<div class="acts"><button data-d="1">'+T('看預算與決標','Budget & award')+'</button>'+
+      '<a href="https://web.pcc.gov.tw/prkms/tender/common/basic/readTenderBasic" target="_blank" rel="noopener">'+T('到採購網查詢','Search on the e-Procurement site')+'</a></div>'+
       '<div class="detail" hidden></div></li>';
-  }).join("") : (results.length ? '<li class="status">沒有符合篩選的結果。</li>' : "");
+  }).join("") : (results.length ? '<li class="status">'+T('沒有符合篩選的結果。','No results match the filter.')+'</li>' : "");
 }
 
 /* 詳細資料：從單一標案 API 找出關鍵欄位 */
@@ -251,8 +293,8 @@ async function showDetail(li){
   if (!box.hidden){ box.hidden = true; return; }
   box.hidden = false;
   const r = results.find(x => x.id === li.dataset.id);
-  if (!r || !r.detail){ box.textContent = "沒有詳細資料連結。"; return; }
-  box.textContent = "載入中…";
+  if (!r || !r.detail){ box.textContent = T("沒有詳細資料連結。", "No detail link."); return; }
+  box.textContent = T("載入中…", "Loading…");
   try{
     const data = await getJSON(r.detail);
     const recs = data.records || [data];
@@ -264,9 +306,9 @@ async function showDetail(li){
       if (re.test(k) && !picked.some(p => p[0]===k || label(p[0])===label(k))) picked.push([k,v]);
     }));
     box.innerHTML = picked.length
-      ? '<table>' + picked.slice(0,16).map(([k,v]) => '<tr><td>'+esc(k.split(":").pop())+'</td><td>'+esc(v)+'</td></tr>').join("") + '</table>'
-      : "這筆公告沒有預算或決標欄位。";
-  }catch(e){ box.textContent = "無法載入詳細資料（" + e.message + "）。"; }
+      ? '<table>' + picked.slice(0,16).map(([k,v]) => '<tr><td>'+esc(fieldName(k.split(":").pop()))+'</td><td>'+esc(v)+'</td></tr>').join("") + '</table>'
+      : T("這筆公告沒有預算或決標欄位。", "This notice has no budget or award fields.");
+  }catch(e){ box.textContent = T("無法載入詳細資料（" + e.message + "）。", "Couldn't load details (" + e.message + ")."); }
 }
 
 /* 事件 */
@@ -280,8 +322,8 @@ document.addEventListener("click", e => {
 function fillSet(){ for (const g of ["A","B","C"]){ const id=g.toLowerCase(); $("name-"+id).value=cfg["name"+g]; $("kw-"+id).value=cfg["kw"+g].join("\n"); } }
 const lines = s => s.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean);
 $("save").onclick = () => { cfg.nameA=$("name-a").value.trim()||"A 組"; cfg.nameB=$("name-b").value.trim()||"B 組";
-  cfg.kwA=lines($("kw-a").value); cfg.kwB=lines($("kw-b").value); cfg.nameC=$("name-c").value.trim()||"C 組"; cfg.kwC=lines($("kw-c").value); save(); buildGroupChips(); setStatus("已儲存，按「更新」重新搜尋。"); };
-$("reset").onclick = () => { cfg = Object.assign({}, DEF); save(); fillSet(); buildGroupChips(); setStatus("已恢復預設。"); };
+  cfg.kwA=lines($("kw-a").value); cfg.kwB=lines($("kw-b").value); cfg.nameC=$("name-c").value.trim()||"C 組"; cfg.kwC=lines($("kw-c").value); save(); buildGroupChips(); setStatus(T("已儲存，按「更新」重新搜尋。", "Saved. Tap Update to search again.")); };
+$("reset").onclick = () => { cfg = Object.assign({}, DEF); save(); fillSet(); buildGroupChips(); setStatus(T("已恢復預設。", "Defaults restored.")); };
 
 /* 加到手機桌面 */
 let installEvt = null;
@@ -290,15 +332,19 @@ if (window.matchMedia("(display-mode: standalone)").matches || navigator.standal
 $("install").onclick = async () => {
   const h = $("install-hint"); h.hidden = false;
   if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice.catch(()=>null); installEvt = null;
-    h.textContent = r && r.outcome === "accepted" ? "已加到桌面。" : "沒有加入，之後可以再按一次。"; return; }
+    h.textContent = r && r.outcome === "accepted" ? T("已加到桌面。", "Added to home screen.") : T("沒有加入，之後可以再按一次。", "Not added. You can try again later."); return; }
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua)) h.textContent = "iPhone：用 Safari 打開，按「分享」→「加入主畫面」。";
-  else if (/Line\/|FBAN|FBAV|Instagram|Barcelona/.test(ua)) h.textContent = "請先點右上角選單，選「用瀏覽器開啟」，再按一次。";
-  else h.textContent = "請點瀏覽器右上角 ⋮，選「加到主畫面」或「安裝應用程式」。";
+  if (/iPhone|iPad|iPod/.test(ua)) h.textContent = T("iPhone：用 Safari 打開，按「分享」→「加入主畫面」。", "iPhone: open in Safari, tap Share → Add to Home Screen.");
+  else if (/Line\/|FBAN|FBAV|Instagram|Barcelona/.test(ua)) h.textContent = T("請先點右上角選單，選「用瀏覽器開啟」，再按一次。", "Open this page in your browser first (menu → Open in browser), then tap again.");
+  else h.textContent = T("請點瀏覽器右上角 ⋮，選「加到主畫面」或「安裝應用程式」。", "Tap the browser menu ⋮ → Add to Home screen / Install app.");
 };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-load(); fillSet(); buildGroupChips();
+$("lang").onclick = () => { LANG = LANG === "en" ? "zh" : "en"; try{ localStorage.setItem(LKEY, LANG); }catch(e){}
+  try{ const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); }catch(e){}
+  applyLang(); buildGroupChips(); buildTypeChips(); render();
+  if (results.length) setStatus(T(results.length + " 筆", results.length + (results.length === 1 ? " notice" : " notices"))); };
+load(); applyLang(); fillSet(); buildGroupChips();
 })();
 </script>
 </body>
