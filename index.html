@@ -93,6 +93,9 @@ details.set label{display:block;font-size:13px;color:var(--muted);margin-top:10p
     <label for="kw-b">B 組（預設：waste-check）</label>
     <input id="name-b" class="ghost" style="width:100%;margin-top:4px" aria-label="B 組名稱">
     <textarea id="kw-b" placeholder="一行一個關鍵字"></textarea>
+    <label for="kw-c">C 組（預設：後量子密碼／PQC）</label>
+    <input id="name-c" class="ghost" style="width:100%;margin-top:4px" aria-label="C 組名稱">
+    <textarea id="kw-c" placeholder="一行一個關鍵字"></textarea>
     <div class="acts"><button id="save">儲存</button><button id="reset">恢復預設</button></div>
     <p class="hint">關鍵字比對的是標案名稱。設定只存在這台裝置的瀏覽器裡。</p>
   </details>
@@ -111,11 +114,13 @@ const DEF = {
   nameA: "PHAGE",
   kwA: ["人工智慧","生成式","AI","資安","稽核","日誌","存證"],
   nameB: "waste-check",
-  kwB: ["廢棄物","聯單","清除處理","稽查管制"]
+  kwB: ["廢棄物","聯單","清除處理","稽查管制"],
+  nameC: "後量子密碼／PQC",
+  kwC: ["加密","金鑰管理","憑證","後量子","PQC"]
 };
 const MAX_PAGES = 3;               // 每個關鍵字最多翻幾頁
 const $ = id => document.getElementById(id);
-let cfg, results = [], groupOn = {A:true,B:true}, typeOn = {};
+let cfg, results = [], groupOn = {A:true,B:true,C:true}, typeOn = {};
 
 function load(){
   try{ cfg = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); }catch(e){ cfg = Object.assign({}, DEF); }
@@ -157,8 +162,7 @@ async function search(){
   const cut = new Date(); cut.setDate(cut.getDate() - days + 1);
   const cutoff = ymd(cut);
   const jobs = [];
-  cfg.kwA.forEach(k => jobs.push(["A",k]));
-  cfg.kwB.forEach(k => jobs.push(["B",k]));
+  for (const group of ["A","B","C"]) cfg["kw"+group].forEach(k => jobs.push([group,k]));
   const seen = new Map(); let done = 0, failed = [], partial = [];
   $("go").disabled = true;
   setStatus("搜尋中…");
@@ -211,8 +215,7 @@ function buildTypeChips(){
 }
 function buildGroupChips(){
   $("groups").innerHTML =
-    '<button class="chip" data-g="A" aria-pressed="'+groupOn.A+'">'+esc(cfg.nameA)+'</button>'+
-    '<button class="chip" data-g="B" aria-pressed="'+groupOn.B+'">'+esc(cfg.nameB)+'</button>';
+    ["A","B","C"].map(g => '<button class="chip" data-g="'+g+'" aria-pressed="'+groupOn[g]+'">'+esc(cfg["name"+g])+'</button>').join("");
 }
 
 function render(){
@@ -221,7 +224,7 @@ function render(){
     [...r.groups].some(g => groupOn[g]) && typeOn[r.kind] !== false &&
     (!f || (r.title + r.unit + r.type).includes(f)));
   $("list").innerHTML = shown.length ? shown.map(r => {
-    const gt = [...r.groups].map(g => '<span class="tag '+(g==="A"?"a":"b")+'">'+esc(g==="A"?cfg.nameA:cfg.nameB)+'</span>').join("");
+    const gt = [...r.groups].map(g => '<span class="tag '+(g==="A"?"a":"b")+'">'+esc(cfg["name"+g])+'</span>').join("");
     const kt = '<span class="tag '+(r.kind==="決標"?"t":r.kind==="招標"?"t":"x")+'">'+esc(r.kind)+'</span>';
     return '<li class="item" data-id="'+esc(r.id)+'">'+
       '<div class="row">'+gt+kt+'</div>'+
@@ -273,10 +276,10 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-t]"); if (t){ typeOn[t.dataset.t] = !typeOn[t.dataset.t]; buildTypeChips(); render(); return; }
   const d = e.target.closest("[data-d]"); if (d){ showDetail(d.closest(".item")); }
 });
-function fillSet(){ $("name-a").value=cfg.nameA; $("name-b").value=cfg.nameB; $("kw-a").value=cfg.kwA.join("\n"); $("kw-b").value=cfg.kwB.join("\n"); }
+function fillSet(){ for (const g of ["A","B","C"]){ const id=g.toLowerCase(); $("name-"+id).value=cfg["name"+g]; $("kw-"+id).value=cfg["kw"+g].join("\n"); } }
 const lines = s => s.split(/\n|,|、/).map(x=>x.trim()).filter(Boolean);
 $("save").onclick = () => { cfg.nameA=$("name-a").value.trim()||"A 組"; cfg.nameB=$("name-b").value.trim()||"B 組";
-  cfg.kwA=lines($("kw-a").value); cfg.kwB=lines($("kw-b").value); save(); buildGroupChips(); setStatus("已儲存，按「更新」重新搜尋。"); };
+  cfg.kwA=lines($("kw-a").value); cfg.kwB=lines($("kw-b").value); cfg.nameC=$("name-c").value.trim()||"C 組"; cfg.kwC=lines($("kw-c").value); save(); buildGroupChips(); setStatus("已儲存，按「更新」重新搜尋。"); };
 $("reset").onclick = () => { cfg = Object.assign({}, DEF); save(); fillSet(); buildGroupChips(); setStatus("已恢復預設。"); };
 
 /* 加到手機桌面 */
