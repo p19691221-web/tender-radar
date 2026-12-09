@@ -122,7 +122,7 @@ const DEF = {
   nameB: "waste-check",
   kwB: ["廢棄物","聯單","清除處理","稽查管制"],
   nameC: "後量子密碼／PQC",
-  kwC: ["加密","金鑰管理","憑證","後量子","PQC"]
+  kwC: ["加密","金鑰管理","憑證","後量子","PQC","韌體簽章","信任根"]
 };
 const MAX_PAGES = 3;               // 每個關鍵字最多翻幾頁
 const $ = id => document.getElementById(id);
@@ -167,6 +167,8 @@ function applyLang(){
 
 function load(){
   try{ cfg = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); }catch(e){ cfg = Object.assign({}, DEF); }
+  // 舊預設的 C 組自動補上新關鍵字；自己改過的不動
+  if (Array.isArray(cfg.kwC) && cfg.kwC.join("|") === "加密|金鑰管理|憑證|後量子|PQC") { cfg.kwC = DEF.kwC.slice(); save(); }
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
