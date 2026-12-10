@@ -69,7 +69,7 @@ details.set label{display:block;font-size:13px;color:var(--muted);margin-top:10p
     <span class="hdr-acts"><button class="ghost" id="lang" lang="en">English</button><button class="ghost" id="install" data-i18n="install">加到手機桌面</button></span>
   </header>
   <p class="hint" id="install-hint" hidden></p>
-  <p class="hint" data-i18n="sub">用關鍵字追蹤政府電子採購網最近的招標與決標公告。研究用途。</p>
+  <p class="hint" data-i18n="sub">依案名找出可能相關的標案。投標資格、履約實績與附件要求，請以原始招標文件及最新更正公告為準。研究用途。</p>
   <p class="hint en-only" data-i18n="en_note" hidden></p>
 
   <div class="bar">
@@ -136,7 +136,7 @@ let LANG = (() => { try{ const q = new URLSearchParams(location.search).get("lan
 const T = (zh, en) => LANG === "en" ? en : zh;
 const EN = {
   title:"Tender Radar", install:"Add to home screen",
-  sub:"Track recent tender and award notices on Taiwan's Government e-Procurement System by keyword. For research.",
+  sub:"Finds possibly relevant tenders by title. For bidder eligibility, past-performance and attachment requirements, rely on the original tender documents and the latest amendment notices. For research.",
   en_note:"Notices are in Traditional Chinese, so keywords must be in Chinese too. Tender titles and agency names are shown as published.",
   aria_days:"Period", d3:"Last 3 days", d7:"Last 7 days", d14:"Last 14 days",
   filter_ph:"Filter results, e.g. 高雄 (Kaohsiung)", aria_filter:"Filter", go:"Update", start:"Tap Update to search.",
